@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support My Studies</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      padding: 50px; 
+      background: #f4f4f9; 
+      margin: 0; 
+    }
+    h1 { 
+      color: #0070ba; 
+      font-size: 2em; 
+      margin-bottom: 20px; 
+    }
+    p { 
+      font-size: 1.2em; 
+      margin-bottom: 30px; 
+    }
+    .amounts button { 
+      margin: 5px; 
+      padding: 10px 20px; 
+      font-size: 16px; 
+      border: none; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      background: #0070ba; 
+      color: white; 
+    }
+    .amounts button:hover { 
+      background: #005c99; 
+    }
+    input[type=number] { 
+      padding: 10px; 
+      font-size: 16px; 
+      width: 100px; 
+      margin-top: 10px; 
+      border-radius: 6px; 
+      border: 1px solid #ccc; 
+      text-align: center; 
+    }
+    .donate-button { 
+      margin-top: 20px; 
+    }
+    .tips { 
+      background: #e0f3ff; 
+      padding: 15px; 
+      border-radius: 8px; 
+      margin-top: 30px; 
+      font-size: 0.95em; 
+      color: #333; 
+      text-align: left;
+      max-width: 400px; 
+      margin-left: auto; 
+      margin-right: auto;
+    }
+    .tips h3 {
+      margin-top: 0;
+      color: #0070ba;
+    }
+    .tips ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Help Me Pay My Study Expenses</h1>
+  <p>Your support means a lot! Any amount helps me continue my studies.</p>
+
+  <div class="amounts">
+    <button onclick="setAmount(5)">$5</button>
+    <button onclick="setAmount(10)">$10</button>
+    <button onclick="setAmount(20)">$20</button>
+  </div>
+
+  <p>Or enter a custom amount:</p>
+  <input type="number" id="donation-amount" min="1" value="10">
+
+  <div class="donate-button">
+    <form action="https://www.paypal.com/donate" method="get" target="_blank">
+      <input type="hidden" name="hosted_button_id" value="6GFJNLMK6ERAG">
+      <input type="hidden" name="amount" id="paypal-amount" value="10">
+      <input type="submit" value="Donate with PayPal" style="padding:10px 20px; font-size:16px; background:#0070ba; color:white; border:none; border-radius:6px; cursor:pointer;">
+    </form>
+  </div>
+
+  <div class="tips">
+    <h3>Tips for Donors</h3>
+    <ul>
+      <li>Ensure your card has enough balance.</li>
+      <li>If your card is declined, try another card or PayPal balance.</li>
+      <li>Visa, Mastercard, and American Express usually work best.</li>
+      <li>Check your bank allows online and international payments.</li>
+      <li>Keep the donation amount reasonable to avoid bank limits.</li>
+    </ul>
+  </div>
+
+  <script>
+    function setAmount(amount) {
+      document.getElementById('donation-amount').value = amount;
+      document.getElementById('paypal-amount').value = amount;
+    }
+
+    // Update PayPal amount if user types a custom value
+    document.getElementById('donation-amount').addEventListener('input', function() {
+      document.getElementById('paypal-amount').value = this.value;
+    });
+  </script>
+
+</body>
+</html>
